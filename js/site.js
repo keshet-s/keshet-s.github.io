@@ -172,3 +172,24 @@
     }
   })();
 })();
+
+/* ---------- Click-to-load YouTube demo video ----------
+   The iframe (youtube-nocookie) is only created on click, so no third-party
+   request is made before the visitor chooses to play. */
+(function () {
+  'use strict';
+  document.querySelectorAll('.video-frame[data-video-id]').forEach(function (frame) {
+    var btn = frame.querySelector('.video-facade');
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' +
+        encodeURIComponent(frame.getAttribute('data-video-id')) + '?autoplay=1&rel=0';
+      iframe.title = 'Adaptly product walkthrough (2 minutes)';
+      iframe.allow = 'accelerometer; autoplay; encrypted-media; picture-in-picture; fullscreen';
+      iframe.allowFullscreen = true;
+      frame.replaceChildren(iframe);
+      iframe.focus();
+    });
+  });
+})();
